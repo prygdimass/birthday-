@@ -1,296 +1,197 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#160f20">
-  <title>Happy Birthday Sayang ❤️</title>
-  <style>
-    :root {
-      --pink: #ff8fb1;
-      --pink-light: #ffd0df;
-      --glass: rgba(30, 20, 37, .76);
-      --muted: rgba(255,255,255,.66);
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100svh;
-      padding: 28px 15px;
-      display: grid;
-      place-items: center;
-      overflow-x: hidden;
-      color: #fff;
-      font-family: "Courier New", monospace;
-      background:
-        radial-gradient(circle at 15% 15%, rgba(255,120,170,.22), transparent 32%),
-        radial-gradient(circle at 85% 85%, rgba(157,105,255,.18), transparent 35%),
-        linear-gradient(rgba(12,9,18,.70), rgba(12,9,18,.88)),
-        url("bg1.png") center / cover fixed,
-        #160f20;
-    }
-    .glow {
-      position: fixed;
-      width: 230px; height: 230px;
-      border-radius: 50%;
-      filter: blur(75px);
-      opacity: .22;
-      pointer-events: none;
-      background: #ff6f9f;
-    }
-    .glow.one { top: -90px; left: -70px; }
-    .glow.two { right: -100px; bottom: -90px; background: #9c78ff; }
-    .terminal {
-      width: min(100%, 460px);
-      position: relative;
-      z-index: 2;
-      padding: 22px;
-      border: 1px solid rgba(255,255,255,.17);
-      border-radius: 22px;
-      background: var(--glass);
-      -webkit-backdrop-filter: blur(18px);
-      backdrop-filter: blur(18px);
-      box-shadow: 0 24px 80px rgba(0,0,0,.48), 0 0 35px rgba(255,126,170,.08);
-      animation: appear .8s ease both;
-    }
-    @keyframes appear {
-      from { opacity: 0; transform: translateY(18px) scale(.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    .header {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      padding-bottom: 14px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid rgba(255,255,255,.13);
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: .3px;
-    }
-    .heart-dot { font-size: 12px; }
-    .red { color: #ff6b75; }
-    .yellow { color: #ffd166; }
-    .green { color: #8ce99a; }
-    .title-bar { margin-left: 7px; }
-    .eyebrow {
-      color: var(--pink);
-      font-size: 10px;
-      letter-spacing: 2.5px;
-      text-transform: uppercase;
-      margin: 0 0 10px;
-    }
-    h1 {
-      margin: 0 0 17px;
-      font-family: Georgia, serif;
-      font-size: clamp(28px, 8vw, 39px);
-      line-height: 1.12;
-      font-weight: 500;
-      letter-spacing: -.8px;
-    }
-    h1 span { color: var(--pink-light); font-style: italic; }
-    .terminal-line {
-      margin: 9px 0;
-      color: rgba(255,255,255,.82);
-      font-size: 13px;
-      line-height: 1.65;
-      overflow-wrap: anywhere;
-    }
-    .prompt { color: #8ce99a; }
-    .pink { color: var(--pink-light); }
-    .green-text { color: #b8f2c6; }
-    .divider {
-      height: 1px;
-      border: 0;
-      margin: 18px 0;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,.24), transparent);
-    }
-    #teks-ketik {
-      min-height: 104px;
-      color: rgba(255,255,255,.88);
-      font-size: 13px;
-      line-height: 1.85;
-      white-space: pre-wrap;
-      overflow-wrap: anywhere;
-    }
-    .cursor {
-      display: inline-block;
-      width: 7px;
-      height: 14px;
-      margin-left: 3px;
-      vertical-align: -2px;
-      background: var(--pink);
-      animation: blink .8s steps(2) infinite;
-    }
-    @keyframes blink { 50% { opacity: 0; } }
-    button {
-      width: 100%;
-      border: 1px solid rgba(255,255,255,.22);
-      border-radius: 13px;
-      padding: 14px 16px;
-      margin-top: 18px;
-      color: #321522;
-      background: linear-gradient(110deg, #ffd0df, #ff8fb1 55%, #ffc0d5);
-      box-shadow: 0 8px 25px rgba(255,116,160,.22);
-      font: 700 13px "Courier New", monospace;
-      cursor: pointer;
-      transition: transform .2s, filter .2s, box-shadow .2s;
-    }
-    button:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 12px 30px rgba(255,116,160,.3); }
-    button:active { transform: scale(.98); }
-    #kejutan { display: none; margin-top: 22px; animation: reveal .8s ease both; }
-    @keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-    .photo-frame {
-      padding: 7px;
-      border-radius: 16px;
-      margin-bottom: 10px;
-      background: rgba(255,255,255,.08);
-      border: 1px solid rgba(255,255,255,.16);
-    }
-    .foto-utama, .galeri img {
-      display: block;
-      width: 100%;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-    .foto-utama { max-height: 330px; }
-    .galeri {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 12px 0 17px;
-    }
-    .galeri img {
-      height: 145px;
-      border: 1px solid rgba(255,255,255,.18);
-    }
-    .message {
-      padding: 15px;
-      border-left: 2px solid var(--pink);
-      border-radius: 0 12px 12px 0;
-      background: rgba(255,255,255,.055);
-      color: rgba(255,255,255,.9);
-      font-size: 12px;
-      line-height: 1.9;
-      overflow-wrap: anywhere;
-    }
-    .signature {
-      margin: 16px 0 0;
-      color: var(--pink-light);
-      text-align: right;
-      font: italic 17px Georgia, serif;
-    }
-    .footer {
-      margin: 19px 0 0;
-      text-align: center;
-      color: rgba(255,255,255,.42);
-      font-size: 9px;
-      letter-spacing: 1px;
-    }
-    .heart {
-      position: fixed;
-      top: -24px;
-      z-index: 1;
-      pointer-events: none;
-      animation: fall linear forwards;
-      filter: drop-shadow(0 3px 8px rgba(255,100,150,.35));
-    }
-    @keyframes fall { to { transform: translate3d(var(--drift), 110svh, 0) rotate(360deg); opacity: .15; } }
-    @media (max-width: 380px) {
-      .terminal { padding: 18px; border-radius: 18px; }
-      .galeri img { height: 118px; }
-      #teks-ketik { min-height: 125px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#210f1b">
+<title>A Little Story About Us ❤️</title>
+<style>
+:root{
+  --bg:#1b0d16;--bg2:#2a1220;--wine:#4b1e35;--pink:#f2a9bd;
+  --soft:#f8dce4;--cream:#fff2e8;--muted:#d9b9c5;
+  --line:rgba(255,226,235,.17);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;color:var(--cream);background:
+  radial-gradient(ellipse at 15% 5%,rgba(176,75,112,.2),transparent 36%),
+  radial-gradient(ellipse at 90% 55%,rgba(113,49,87,.18),transparent 38%),
+  linear-gradient(160deg,var(--bg),#120911 85%);
+  font-family:Georgia,"Times New Roman",serif;
+  overflow-x:hidden;
+}
+button{font:inherit}
+a{color:inherit}
+#intro{
+  position:fixed;inset:0;z-index:20;display:grid;place-items:center;
+  padding:24px;background:
+  radial-gradient(ellipse at 50% 40%,rgba(175,81,119,.25),transparent 48%),
+  linear-gradient(145deg,#1c0c16,#321629);
+  transition:opacity .8s ease,visibility .8s ease;
+}
+#intro.hide{opacity:0;visibility:hidden;pointer-events:none}
+.intro-inner{text-align:center;width:min(100%,390px)}
+.kicker{font:10px/1.5 Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:#e6afc1}
+.envelope-wrap{width:210px;height:145px;margin:34px auto 25px;position:relative;cursor:pointer;filter:drop-shadow(0 18px 25px rgba(0,0,0,.35))}
+.envelope{
+ position:absolute;inset:0;border-radius:7px;background:linear-gradient(145deg,#d989a5,#a84d73);
+ clip-path:polygon(0 0,100% 0,100% 100%,0 100%);
+}
+.envelope:before,.envelope:after{content:"";position:absolute;inset:0}
+.envelope:before{background:linear-gradient(145deg,#f0b6c8,#b95f83);clip-path:polygon(0 0,50% 58%,100% 0)}
+.envelope:after{background:linear-gradient(35deg,#c66f90,#e9a8bd);clip-path:polygon(0 100%,50% 48%,100% 100%)}
+.letter-peek{
+ position:absolute;left:17px;right:17px;top:8px;height:105px;background:#fff0e9;
+ border-radius:4px;display:grid;place-items:center;color:#71364f;
+ font-size:21px;font-style:italic;transition:transform .7s ease;z-index:-1;
+}
+.seal{
+ position:absolute;z-index:3;left:50%;top:55%;transform:translate(-50%,-50%);
+ width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+ color:#fff0f4;background:radial-gradient(circle at 35% 30%,#e8a1b7,#9f3f65);
+ border:1px solid rgba(255,255,255,.4);box-shadow:0 4px 12px #6c2948;font-size:19px;
+}
+.envelope-wrap.open .letter-peek{transform:translateY(-65px)}
+.envelope-wrap.open .seal{opacity:0;transition:opacity .2s}
+.intro-title{font-size:clamp(29px,8vw,39px);font-weight:normal;line-height:1.2;margin:0 0 10px}
+.intro-title em{color:var(--pink);font-weight:normal}
+.intro-sub{font:12px/1.8 Arial,sans-serif;color:var(--muted);margin:0 auto 20px}
+.open-btn,.next-btn{
+ border:1px solid rgba(255,210,225,.42);border-radius:999px;padding:13px 23px;
+ color:#321725;background:linear-gradient(110deg,#f8dce4,#e8a6bb);
+ box-shadow:0 8px 25px rgba(190,92,130,.18);cursor:pointer;
+ font:12px Arial,sans-serif;letter-spacing:.5px;transition:transform .2s,filter .2s;
+}
+.open-btn:active,.next-btn:active{transform:scale(.97)}
+main{width:min(100% - 30px,650px);margin:auto;padding-bottom:70px}
+section{padding:68px 0 38px;scroll-margin-top:20px}
+.hero{text-align:center;padding-top:72px;min-height:90vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+.eyebrow{font:10px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--pink);margin:0 0 17px}
+h1,h2{font-weight:normal}
+.hero h1{font-size:clamp(43px,12vw,68px);line-height:1.02;margin:0 0 18px;letter-spacing:-1.5px}
+.hero h1 em{color:var(--pink);font-weight:normal}
+.hero-copy{max-width:390px;color:var(--muted);font:13px/1.9 Arial,sans-serif;margin:0 auto}
+.heart-divider{color:var(--pink);font-size:19px;letter-spacing:9px;margin:28px 0}
+.scroll-note{font:10px Arial,sans-serif;letter-spacing:2px;color:#b98b9c;margin-top:25px}
+.section-head{text-align:center;margin-bottom:25px}
+.section-head h2{font-size:clamp(30px,8vw,42px);margin:0 0 9px}
+.section-head p{font:12px/1.8 Arial,sans-serif;color:var(--muted);margin:0}
+.card{
+ border:1px solid var(--line);border-radius:20px;padding:18px;
+ background:linear-gradient(145deg,rgba(255,240,245,.075),rgba(255,240,245,.025));
+ box-shadow:0 15px 35px rgba(0,0,0,.16);
+}
+.photo-main{padding:8px;background:#f4dce3;border-radius:15px;transform:rotate(-1deg);box-shadow:0 12px 28px rgba(0,0,0,.25)}
+.photo-main img{display:block;width:100%;height:min(68vw,390px);object-fit:cover;border-radius:9px}
+.photo-caption{text-align:center;color:#6a344c;font:italic 14px Georgia,serif;padding:10px 4px 3px}
+.photo-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-top:20px}
+.polaroid{background:#f5e1e5;padding:7px 7px 12px;border-radius:7px;box-shadow:0 9px 22px rgba(0,0,0,.2)}
+.polaroid:nth-child(1){transform:rotate(-2deg)}.polaroid:nth-child(2){transform:rotate(2deg)}
+.polaroid img{width:100%;height:145px;display:block;object-fit:cover;border-radius:3px}
+.polaroid span{display:block;color:#63364b;text-align:center;font:italic 12px Georgia,serif;padding-top:9px}
+.timeline{position:relative;display:grid;gap:13px}
+.moment{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.moment-mark{width:30px;height:30px;border:1px solid rgba(242,169,189,.55);border-radius:50%;display:grid;place-items:center;color:var(--pink);font-size:12px;background:#2b1421}
+.moment-body{padding:3px 0 15px;border-bottom:1px solid var(--line)}
+.moment-body h3{font-size:17px;font-weight:normal;margin:0 0 6px;color:#f7d7e1}
+.moment-body p{font:12px/1.8 Arial,sans-serif;color:var(--muted);margin:0}
+.letter-card{position:relative;padding:25px 21px;background:linear-gradient(145deg,#f9e9e5,#f0d3dc);color:#4c2638;border-radius:17px;box-shadow:0 18px 45px rgba(0,0,0,.22)}
+.letter-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(119,61,83,.2);border-radius:11px;pointer-events:none}
+.letter-label{font:9px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#98627a;margin:0 0 16px}
+.letter-text{font:14px/2 Georgia,serif;white-space:pre-line;margin:0;position:relative}
+.sign{font:italic 22px Georgia,serif;text-align:right;color:#8b4565;margin:20px 0 0}
+.final{text-align:center;padding:65px 10px 30px}
+.final h2{font-size:clamp(31px,9vw,46px);line-height:1.2;margin:0 0 15px}
+.final h2 em{color:var(--pink);font-weight:normal}
+.final p{font:12px/1.9 Arial,sans-serif;color:var(--muted);max-width:360px;margin:auto}
+footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:2px;padding:30px 0 0}
+.fade-up{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+@media(max-width:390px){main{width:min(100% - 24px,650px)}section{padding-top:55px}.polaroid img{height:118px}.card{padding:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.fade-up{opacity:1;transform:none}}
+</style>
 </head>
 <body>
-  <div class="glow one"></div>
-  <div class="glow two"></div>
+<div id="intro">
+ <div class="intro-inner">
+  <p class="kicker">a little something for you</p>
+  <div class="envelope-wrap" id="envelope" role="button" tabindex="0" aria-label="Buka surat">
+   <div class="letter-peek">For Lia ❤️</div><div class="envelope"></div><div class="seal">♥</div>
+  </div>
+  <h1 class="intro-title">Untuk <em>Lia</em></h1>
+  <p class="intro-sub">Ada sedikit cerita dan banyak rasa<br>yang pengen mass sampein buat kamu.</p>
+  <button class="open-btn" id="openLetter">coba pencet ♥</button>
+ </div>
+</div>
 
-  <main class="terminal">
-    <div class="header">
-      <span class="heart-dot red">●</span>
-      <span class="heart-dot yellow">●</span>
-      <span class="heart-dot green">●</span>
-      <span class="title-bar">a little something for lia.sh</span>
-    </div>
+<main>
+ <section class="hero" id="home">
+  <p class="eyebrow fade-up">today is all about you</p>
+  <h1 class="fade-up">Happy Birthday,<br><em>cantikkkk.</em></h1>
+  <p class="hero-copy fade-up">Selamat ulang tahun yaa sayanggg. Semoga hari ini jadi salah satu hari yang paling manis buat kamu. ❤️</p>
+  <div class="heart-divider fade-up">♡ ♥ ♡</div>
+  <p class="scroll-note fade-up">A LITTLE STORY ABOUT US · SCROLL PELAN-PELAN</p>
+ </section>
 
-    <p class="eyebrow">a special day for someone special</p>
-    <h1>Happy Birthday,<br><span>Sayang.</span> ❤️</h1>
+ <section id="memories">
+  <div class="section-head fade-up"><p class="eyebrow">the little things</p><h2>Our memories</h2><p>Beberapa potongan cerita yang pengen mass simpen baik-baik.</p></div>
+  <div class="card fade-up">
+   <div class="photo-main"><img src="foto1.jpg" alt="Foto kita berdua"><div class="photo-caption">one of my favorite moments ♡</div></div>
+   <div class="photo-grid">
+    <div class="polaroid"><img src="foto2.jpg" alt="Kenangan kita"><span>little memory ♥</span></div>
+    <div class="polaroid"><img src="foto3.jpg" alt="Kenangan kita"><span>with you, always ♡</span></div>
+   </div>
+  </div>
+ </section>
 
-    <p class="terminal-line"><span class="prompt">$</span> welcome 19...</p>
-    <p class="terminal-line"><span class="prompt">&gt;</span> Nama: <span class="pink">liaaa cantikkkk</span></p>
-    <p class="terminal-line"><span class="prompt">&gt;</span> Status: <span class="green-text">kesayangann massssssssss ❤️</span></p>
+ <section id="story">
+  <div class="section-head fade-up"><p class="eyebrow">one year and counting</p><h2>Our little story</h2><p>ga harus selalu sempurna, yang penting kita terus belajar bareng.</p></div>
+  <div class="card timeline fade-up">
+   <div class="moment"><div class="moment-mark">♡</div><div class="moment-body"><h3>Awal cerita</h3><p>Dari dua orang yang mulai saling kenal, sampe akhirnya punya cerita sendiri.</p></div></div>
+   <div class="moment"><div class="moment-mark">✦</div><div class="moment-body"><h3>Banyak hal kecil</h3><p>Obrolan, ketawa, waktu bareng, dan hal sederhana yang jadi kenangan.</p></div></div>
+   <div class="moment"><div class="moment-mark">♥</div><div class="moment-body"><h3>One year with you</h3><p>Satu tahun dilewati. Semoga ini bukan jadi cerita terakhir, tapi awal dari banyak cerita berikutnya.</p></div></div>
+  </div>
+ </section>
 
-    <hr class="divider">
-    <p id="teks-ketik" aria-live="polite"></p><span class="cursor" id="cursor"></span>
+ <section id="letter">
+  <div class="section-head fade-up"><p class="eyebrow">from my heart</p><h2>A letter for you</h2><p>Ada beberapa hal yang pengen mass bilang langsung lewat tulisan ini.</p></div>
+  <div class="letter-card fade-up">
+   <p class="letter-label">dear lia,</p>
+   <p class="letter-text">semoga di umur kamu yang sekarang lebih banyak bahagia yang dateng ke hidup kamu yaa, mass pengen selalu jadii orang yang ada di samping kamu [yaa walaupun kadang sibukk hehehehe]. makasih udaa hadir di hidup mass sama udaa jadi rumah buatt mass. semogaa kita bisaa bertahan bukan cumaa 1 tahunn inii, tapii masih banyak tahunn-tahunn berikutnyaa ❤️</p>
+   <p class="sign">— mass</p>
+  </div>
+ </section>
 
-    <button id="btn-buka" type="button">pencet kalo mau kado 🎁</button>
+ <section class="final fade-up">
+  <p class="eyebrow">and this is just the beginning</p>
+  <h2>This is not the end<br>of <em>our story.</em></h2>
+  <p>Happy birthday sekali lagi sayanggg. makasii udaa jadi bagian paling manis dari cerita mass. Semoga kita masih punya banyak halaman buat ditulis berdua. ❤️</p>
+  <div class="heart-divider">♡ ♥ ♡</div>
+  <p style="color:var(--pink);font-family:Georgia,serif;font-style:italic;font-size:18px">love you, Lia.</p>
+ </section>
+ <footer>MADE WITH LOVE · JUST FOR LIA ❤️</footer>
+</main>
 
-    <section id="kejutan">
-      <div class="photo-frame">
-        <img class="foto-utama" src="foto1.jpg" alt="Foto kita" loading="lazy">
-      </div>
-      <div class="galeri">
-        <img src="foto2.jpg" alt="Kenangan kita 2" loading="lazy">
-        <img src="foto3.jpg" alt="Kenangan kita 3" loading="lazy">
-      </div>
-
-      <div class="message">
-        semoga di umur kamu yang sekarang lebih banyak bahagia yang dateng ke hidup kamu yaa, mass pengen selalu jadii orang yang ada di samping kamu [yaa walaupun kadang sibukk hehehehe]. makasih udaa hadir di hidup mass sama udaa jadi rumah buatt mass. semogaa kita bisaa bertahan bukan cumaa 1 tahunn inii, tapii masih banyak tahunn-tahunn berikutnyaa ❤️
-      </div>
-      <p class="signature">— dari mass, untuk lia ❤️</p>
-    </section>
-
-    <p class="footer">MADE WITH LOVE · JUST FOR YOU</p>
-  </main>
-
-  <script>
-    const pesan = "Happy Birthday yaa sayanggg ga kerasa udaa nambah umurr lagii n ga kerasaa jugaa kita udaa jalan 1 tahun. semoga di umur kamu yang sekarang makin banyak hal baik yang dateng, apa yang kamu mau bisa tercapai. makasiii yaaa udaa bertahann sejauh inii sama masss, maaff kalo selama ini mass masih banyak kurangnya. semoga kita masih bisaa terus bareng, masih banyak cerita yang bisa kita bikin berdua. lovee uuu sayanggggg";
-
-    const output = document.getElementById("teks-ketik");
-    const cursor = document.getElementById("cursor");
-    const button = document.getElementById("btn-buka");
-    const surprise = document.getElementById("kejutan");
-    let index = 0;
-    let heartsStarted = false;
-
-    function ketik() {
-      if (index < pesan.length) {
-        output.textContent += pesan.charAt(index);
-        index++;
-        window.setTimeout(ketik,  thirtyFive());
-      } else {
-        cursor.style.display = "none";
-      }
-    }
-    function thirtyFive() { return 32; }
-    ketik();
-
-    function buatHati() {
-      const heart = document.createElement("span");
-      heart.className = "heart";
-      heart.textContent = ["❤️", "💕", "💗", "💖"][Math.floor(Math.random() * 4)];
-      heart.style.left = Math.random() * 100 + "vw";
-      heart.style.fontSize = (12 + Math.random() * 15) + "px";
-      heart.style.setProperty("--drift", (Math.random() * 100 - 50) + "px");
-      heart.style.animationDuration = (4 + Math.random() * 3) + "s";
-      document.body.appendChild(heart);
-      window.setTimeout(() => heart.remove(), 7500);
-    }
-
-    button.addEventListener("click", () => {
-      surprise.style.display = "block";
-      button.style.display = "none";
-      if (!heartsStarted) {
-        heartsStarted = true;
-        for (let n = 0; n < 12; n++) window.setTimeout(buatHati, n * 120);
-        window.setInterval(buatHati, 650);
-      }
-    });
-  </script>
+<script>
+const intro=document.getElementById('intro');
+const envelope=document.getElementById('envelope');
+const openButton=document.getElementById('openLetter');
+let opened=false;
+function openSite(){
+ if(opened)return;opened=true;
+ envelope.classList.add('open');
+ window.setTimeout(()=>{intro.classList.add('hide');document.body.style.overflowY='auto';},650);
+ window.setTimeout(()=>{intro.style.display='none';},1500);
+}
+openButton.addEventListener('click',openSite);
+envelope.addEventListener('click',openSite);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSite();}});
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target);}});
+},{threshold:.12});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+document.body.style.overflow='hidden';
+</script>
 </body>
 </html>
