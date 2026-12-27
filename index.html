@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Birthday Sayang ❤️</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      /* GANTI LINK_FOTO_BACKGROUND DI BAWAH INI */
+      background-image: linear-gradient(rgba(13, 17, 23, 0.65), rgba(13, 17, 23, 0.85)), url('bg.png');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: #ffffff;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      margin: 0;
+      padding: 15px;
+      overflow-x: hidden;
+    }
+    .terminal {
+      /* Efek kaca transparan (Glassmorphism) agar background tetap terlihat estetik */
+      background: rgba(22, 27, 34, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 16px;
+      padding: 22px;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+      position: relative;
+      z-index: 2;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      padding-bottom: 10px;
+    }
+    .heart-dot { font-size: 14px; line-height: 1; }
+    .red {color: #ff5f56; }
+    .yellow { color: #ffbd2e; }
+    .green {color: #27c93f; }
+    p { font-size: 14px; line-height: 1.6; margin: 8px 0; text-shadow: 0 1px 2px rgba(0,0,0,0.5); }
+    button {
+      background: linear-gradient(45deg, #ff758c, #ff7eb3);
+      color: #ffffff;
+      border: none;
+      padding: 12px 18px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: bold;
+      border-radius: 10px;
+      cursor: pointer;
+      width: 100%;
+      margin-top: 15px;
+      box-shadow: 0 4px 15px rgba(255, 117, 140, 0.4);
+      transition: 0.2s;
+    }
+    button:active { transform: scale(0.97); }
+    #kejutan {
+      display: none;
+      margin-top: 18px;
+      animation: fadeIn 1s ease;
+    }
+    .galeri {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .galeri img {
+      width: 100%;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    .foto-utama {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      margin-bottom: 10px;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .heart {
+      position: fixed;
+      top: -10px;
+      font-size: 18px;
+      animation: fall linear forwards;
+      z-index: 1;
+    }
+    @keyframes fall {
+      to { transform: translateY(105vh); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="terminal">
+  <div class="header">
+    <div class="herart-dot red">❤</span>
+    <div class="dot yellow">❤</span>
+    <div class="dot green">❤</span>
+    <span class="title-bar">selamat ulang tahun cantikkkk.sh</span>
+  </div>
+
+  <p><span class="cyan">$</span> memindai hari spesial...</p>
+  <p><span class="cyan">&gt;</span> Nama: <span class="pink">liaaa cantikkkk</span></p>
+  <p><span class="cyan">&gt;</span> Status: <span class="green-text">Kesayangan & Paling Spesial ❤️</span></p>
+  <hr style="border-color: rgba(255, 255, 255, 0.15); margin: 14px 0;">
+  
+  <p id="teks-ketik"></p>
+
+  <button id="btn-buka" onclick="bukaKejutan()">Buka Pesan Rahasia 🎁</button>
+
+  <div id="kejutan">
+    <!-- GANTI LINK FOTO DI BAWAH INI -->
+    <img class="foto-utama" src="foto1.jpg" alt="Foto Kita">
+    <div class="galeri">
+      <img src="LINK_FOTO_2" alt="Kenangan 2">
+      <img src="LINK_FOTO_3" alt="Kenangan 3">
+    </div>
+    
+    <p class="green-text">✨ Happy Birthday sayang! Panjang umur, sehat selalu, dan makin bahagia terus sama aku. Makasih udah hadir dan bikin hari-hariku jauh lebih seru. Love you! ✨</p>
+  </div>
+</div>
+
+<script>
+  const pesan = "Selamat ulang tahun ya cantik! Dari sekian banyak baris kode di dunia ini, cuma kamu satu-satunya yang bikin sistem hatiku jalan sempurna setiap hari...";
+  
+  let i = 0;
+  function ketik() {
+    if (i < pesan.length) {
+      document.getElementById("teks-ketik").innerHTML += pesan.charAt(i);
+      i++;
+      setTimeout(ketik, 40);
+    }
+  }
+  ketik();
+
+  function bukaKejutan() {
+    document.getElementById("kejutan").style.display = "block";
+    document.getElementById("btn-buka").style.display = "none";
+    setInterval(buatHati, 300);
+  }
+
+  function buatHati() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 2 + 3) + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+  }
+</script>
+
+</body>
+</html>
