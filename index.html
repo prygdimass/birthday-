@@ -26,6 +26,167 @@ body{
 button{font:inherit}
 a{color:inherit}
 
+
+.song-section{
+  width:min(100%,360px);margin:34px auto 0;text-align:center;
+}
+.song-heading{
+  font:italic clamp(28px,7.5vw,34px)/1.1 Georgia,serif;color:#f5d7e0;
+  margin:0 0 6px;letter-spacing:.3px;
+  text-shadow:0 2px 14px rgba(242,169,189,.3);
+}
+.song-sub{
+  font:11px Arial,sans-serif;letter-spacing:1.6px;text-transform:uppercase;
+  color:var(--muted);margin:0 0 18px;
+}
+.player-wrap{
+  position:relative;width:100%;padding:14px 16px 15px;border-radius:18px;
+  background:linear-gradient(155deg,#faf0e6 0%,#f0dfd2 100%);
+  border:3px solid #4a1f34;
+  box-shadow:0 18px 36px rgba(0,0,0,.38),0 4px 0 rgba(74,31,52,.45);
+  transform:rotate(-2deg);
+  transition:transform .35s ease,box-shadow .35s ease;
+}
+.player-wrap.playing{
+  box-shadow:0 20px 40px rgba(0,0,0,.42),0 0 28px rgba(242,169,189,.28);
+}
+.cassette-pill{
+  display:inline-block;margin:0 auto 10px;padding:4px 18px;border-radius:999px;
+  background:#dfd0c2;color:#54263b;
+  font:bold 9px/1 Arial,sans-serif;letter-spacing:2.4px;text-transform:uppercase;
+}
+.cassette-window{
+  position:relative;width:100%;height:112px;border-radius:12px;
+  background:linear-gradient(160deg,#d8b5bc 0%,#cca1ae 100%);
+  border:2px solid #8a5667;
+  display:flex;align-items:center;justify-content:space-evenly;
+  padding:0 12px;margin-bottom:13px;overflow:hidden;
+}
+.reel{
+  position:relative;width:72px;height:72px;border-radius:50%;
+  background:#f7ece2;border:6px solid #4a1f34;
+  box-shadow:inset 0 2px 6px rgba(74,31,52,.22);
+  display:grid;place-items:center;
+}
+.reel-core{
+  position:relative;width:30px;height:30px;border-radius:50%;
+  background:#4a1f34;
+}
+.reel-teeth{
+  position:absolute;inset:-8px;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#4a1f34 0deg 14deg,transparent 14deg 36deg);
+  -webkit-mask:radial-gradient(circle,transparent 0 11px,#000 11.5px 18px,transparent 18.5px);
+  mask:radial-gradient(circle,transparent 0 11px,#000 11.5px 18px,transparent 18.5px);
+}
+.player-wrap.playing .reel{animation:spin-soft 3.4s linear infinite}
+.cassette-controls{
+  display:flex;align-items:center;gap:12px;padding:0 2px;
+}
+.play-btn{
+  flex:0 0 38px;width:38px;height:38px;border-radius:50%;border:0;
+  background:#4a1f34;color:#faf0e6;cursor:pointer;
+  display:grid;place-items:center;font:14px/1 Arial,sans-serif;
+  box-shadow:0 4px 10px rgba(74,31,52,.35);
+  transition:transform .18s ease,background .2s ease;
+}
+.play-btn:active{transform:scale(.92)}
+.seek-wrap{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+.seek-bar{
+  -webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:999px;
+  background:linear-gradient(90deg,#4a1f34 var(--p,0%),#dfd2c7 var(--p,0%));
+  outline:none;cursor:pointer;margin:0;
+}
+.seek-bar::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:15px;height:15px;border-radius:50%;
+  background:#fff;border:2px solid #4a1f34;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;
+}
+.seek-bar::-moz-range-thumb{
+  width:15px;height:15px;border-radius:50%;
+  background:#fff;border:2px solid #4a1f34;
+  box-shadow:0 2px 6px rgba(0,0,0,.25);cursor:pointer;
+}
+.seek-times{
+  display:flex;justify-content:space-between;
+  font:10px/1 Arial,sans-serif;color:#5c3144;font-variant-numeric:tabular-nums;
+}
+.cassette-note{
+  position:absolute;right:12px;top:-12px;font:18px Arial,sans-serif;color:#f8dce4;
+  pointer-events:none;opacity:0;text-shadow:0 2px 10px rgba(242,169,189,.6);
+}
+.player-wrap.playing .cassette-note{animation:note-float 2.4s ease-out infinite}
+.player-wrap.playing{
+  animation:cassette-vibe 4.2s ease-in-out infinite;
+}
+@keyframes cassette-vibe{
+  0%,100%{transform:rotate(-2deg) translateY(0)}
+  50%{transform:rotate(-1deg) translateY(-5px)}
+}
+.cassette-tape-line{
+  position:absolute;left:22%;right:22%;bottom:14px;height:3px;border-radius:99px;
+  background:linear-gradient(90deg,#4a1f34 0%,#7c3f5b 48%,#4a1f34 100%);
+  overflow:hidden;pointer-events:none;opacity:.65;
+}
+.cassette-tape-line:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent,rgba(255,240,245,.85),transparent);
+  transform:translateX(-100%);
+}
+.player-wrap.playing .cassette-tape-line:after{
+  animation:tape-flow 1.4s linear infinite;
+}
+@keyframes tape-flow{
+  to{transform:translateX(100%)}
+}
+.cassette-head{
+  display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:10px;
+}
+.cassette-head .cassette-pill{margin:0}
+.eq-bars{
+  display:inline-flex;align-items:flex-end;gap:2px;height:11px;width:13px;
+}
+.eq-bars i{
+  display:block;width:3px;height:3px;border-radius:2px;background:#7c3f5b;
+  transition:height .25s ease;
+}
+.player-wrap.playing .eq-bars i{
+  background:#b04870;
+  animation:eq-bounce .9s ease-in-out infinite alternate;
+}
+.player-wrap.playing .eq-bars i:nth-child(2){animation-delay:.22s;animation-duration:.7s}
+.player-wrap.playing .eq-bars i:nth-child(3){animation-delay:.42s;animation-duration:1.05s}
+@keyframes eq-bounce{
+  0%{height:3px}
+  100%{height:11px}
+}
+.player-wrap.playing .play-btn{
+  animation:play-glow 2.4s ease-in-out infinite;
+}
+@keyframes play-glow{
+  0%,100%{box-shadow:0 4px 10px rgba(74,31,52,.35)}
+  50%{box-shadow:0 4px 16px rgba(176,72,112,.55),0 0 0 4px rgba(242,169,189,.28)}
+}
+.cassette-note.n2{left:14px;right:auto;top:-10px;font-size:15px}
+.cassette-note.n3{right:42%;top:-14px;font-size:13px;color:var(--pink)}
+.player-wrap.playing .cassette-note.n2{animation:note-float-l 2.7s ease-out .9s infinite}
+.player-wrap.playing .cassette-note.n3{animation:note-float 3s ease-out 1.5s infinite}
+@keyframes note-float-l{
+  0%{opacity:0;transform:translate(0,6px) scale(.8)}
+  25%{opacity:.95}
+  100%{opacity:0;transform:translate(10px,-26px) rotate(14deg) scale(1.1)}
+}
+@media(max-width:390px){
+  .cassette-window{height:98px}
+  .reel{width:62px;height:62px;border-width:5px}
+  .reel-core{width:25px;height:25px}
+}
+@keyframes note-float{
+  0%{opacity:0;transform:translate(0,6px) scale(.8)}
+  25%{opacity:.95}
+  100%{opacity:0;transform:translate(-10px,-26px) rotate(-14deg) scale(1.1)}
+}
+@keyframes spin-soft{to{transform:rotate(360deg)}}
+
 #toTop{
   position:fixed;right:18px;bottom:20px;z-index:16;
   width:42px;height:42px;border-radius:50%;
@@ -236,7 +397,7 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
   .fade-up,.polaroid,.moment,.sign{opacity:1;transform:none}
   #ambient,.smoke,.tap-spark,.shooting-star{display:none}
   main.wish-blur{filter:none!important}
-  .gift-box,.gift-stage.open .flower-3d,.hero h1 em,.heart-divider,.open-btn:after{animation:none!important}
+  .gift-box,.gift-stage.open .flower-3d,.hero h1 em,.heart-divider,.open-btn:after,.player-wrap.playing,.player-wrap.playing .reel,.player-wrap.playing .cassette-note,.player-wrap.playing .cassette-tape-line:after,.player-wrap.playing .eq-bars i,.player-wrap.playing .play-btn{animation:none!important}
 }
 .counter{text-align:center;margin:0 0 20px}
 .counter-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:440px;margin:14px auto 16px}
@@ -591,6 +752,31 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
   <p class="hero-copy fade-up">Selamat ulang tahun yaa sayanggg. Semoga hari ini jadi salah satu hari yang paling manis buat kamu. ❤️</p>
   <div class="heart-divider fade-up">♡ ♥ ♡</div>
   <p class="scroll-note fade-up">A LITTLE STORY ABOUT US · SCROLL PELAN-PELAN</p>
+  <div class="song-section fade-up">
+   <p class="song-heading">our song</p>
+   <p class="song-sub"><span id="songTitle">Kasih Putih</span> · <span id="songArtist">Glenn Fredly</span></p>
+   <div class="player-wrap" id="musicPlayer">
+    <span class="cassette-note" aria-hidden="true">♪</span>
+    <span class="cassette-note n2" aria-hidden="true">♫</span>
+    <span class="cassette-note n3" aria-hidden="true">♡</span>
+    <div class="cassette-head">
+     <span class="cassette-pill">FOR LIA</span>
+     <span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+    </div>
+    <div class="cassette-window" aria-hidden="true">
+     <span class="cassette-tape-line"></span>
+     <div class="reel"><span class="reel-teeth"></span><span class="reel-core"></span></div>
+     <div class="reel"><span class="reel-teeth"></span><span class="reel-core"></span></div>
+    </div>
+    <div class="cassette-controls">
+     <button class="play-btn" id="musicBtn" type="button" aria-label="Putar musik">▶</button>
+     <div class="seek-wrap">
+      <input class="seek-bar" id="seekBar" type="range" min="0" max="100" value="0" aria-label="Posisi lagu">
+      <div class="seek-times"><span id="curTime">0:00</span><span id="durTime">0:00</span></div>
+     </div>
+    </div>
+   </div>
+  </div>
  </section>
 
  <section id="memories">
@@ -646,7 +832,9 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
   <div class="section-head fade-up"><p class="eyebrow">from my heart</p><h2>A letter for you</h2><p>Ada beberapa hal yang pengen mass bilang langsung lewat tulisan ini.</p></div>
   <div class="letter-card fade-up" id="letterCard">
    <p class="letter-label">dear lia,</p>
-   <p class="letter-text" id="letterText">semoga di umur kamu yang sekarang lebih banyak bahagia yang dateng ke hidup kamu yaa, mass pengen selalu jadii orang yang ada di samping kamu [yaa walaupun kadang sibukk hehehehe]. makasih udaa hadir di hidup mass sama udaa jadi rumah buatt mass. semogaa kita bisaa bertahan bukan cumaa 1 tahunn inii, tapii masih banyak tahunn-tahunn berikutnyaa ❤️</p>
+   <p class="letter-text" id="letterText">semoga di umur kamu yang sekarang, hal-hal baik dan bahagia makin sering dateng ke hidup kamu yaa. mass selalu pengen ada di samping kamu, nemenin tiap prosesnya — yaa walaupun kadang suka sibuk juga, hehehehe.
+
+makasih banyak udaa hadir di hidup mass dan selalu jadi tempat pulang paling nyaman buat mass. semoga cerita kita nggak berhenti di satu tahun ini aja, tapi terus lanjut sampai banyak tahun-tahun berikutnya. bareng terus yaa ❤️</p>
    <p class="sign" id="letterSign">— mass</p>
   </div>
  </section>
@@ -735,7 +923,7 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
   <div class="pass-card" id="passCard">
    <p class="pass-kicker">official lifetime pass</p>
    <h3 class="pass-title">Untuk Lia</h3>
-   <p class="pass-desc">Berlaku seumur hidup: bebass minta hugg, cerita randomm, req tempatt mainn, pokoee apa yangg kamu mauu wisss😘😘😘.</p>
+   <p class="pass-desc">Berlaku seumur hidup: bebas minta peluk, cerita tengah malam, jalan bareng, dan selalu ditemenin mass.</p>
    <button class="open-btn pass-btn" id="passBtn" type="button">terima tiketnya ♥</button>
    <div class="pass-stamp" aria-hidden="true">DITERIMA</div>
    <p class="pass-status">sah ya, ga bisa dibatalin ♡ — mass</p>
@@ -744,6 +932,7 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
  <footer>MADE WITH LOVE · JUST FOR LIA ❤️</footer>
 </main>
 
+<audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
 <button id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
 <div id="lightbox"><button aria-label="Tutup">×</button><img alt=""></div>
 
@@ -908,6 +1097,7 @@ let opened=false;
 function openSite(){
  if(opened)return;opened=true;
  envelope.classList.add('open');
+ startBgMusic();
  window.setTimeout(()=>{intro.classList.add('hide');document.body.style.overflowY='auto';},650);
  window.setTimeout(()=>{intro.style.display='none';},1500);
 }
@@ -1112,8 +1302,8 @@ if(hugBtn&&hugMsg){
   void hugBtn.offsetWidth;
   hugBtn.classList.add('pulse');
   hugMsg.textContent=hugCount===1
-   ?'hug online terkirim — nanti mass tebus secepatnya yaa 😘❤️'
-   :`pelukan ke-${hugCount} terkirim, tenangg aja sayangg gabakall abisss 😘😘😘`;
+   ?'pelukan terkirim — nanti mass tebus langsung yaa 🤗❤️'
+   :`pelukan ke-${hugCount} terkirim, ga bakal kehabisan buat Lia ♥`;
   hugMsg.classList.add('show');
   if(!reduceMotion){
    const r=hugBtn.getBoundingClientRect();
@@ -1204,6 +1394,74 @@ if(passCard&&passBtn){
    }
   }
  });
+}
+
+// Musik latar (taruh file lagu di folder yang sama dengan nama "lagu.mp3")
+const LAGU_JUDUL="Kasih Putih";
+const LAGU_ARTIS="Glenn Fredly";
+const bgMusic=document.getElementById('bgMusic');
+const musicPlayer=document.getElementById('musicPlayer');
+const musicBtn=document.getElementById('musicBtn');
+const songTitleEl=document.getElementById('songTitle');
+const songArtistEl=document.getElementById('songArtist');
+const seekBar=document.getElementById('seekBar');
+const curTimeEl=document.getElementById('curTime');
+const durTimeEl=document.getElementById('durTime');
+if(songTitleEl)songTitleEl.textContent=LAGU_JUDUL;
+if(songArtistEl)songArtistEl.textContent=LAGU_ARTIS;
+if(bgMusic)bgMusic.volume=0.65;
+function fmtTime(sec){
+ if(!isFinite(sec)||sec<0)return'0:00';
+ const m=Math.floor(sec/60);
+ const s=Math.floor(sec%60);
+ return `${m}:${String(s).padStart(2,'0')}`;
+}
+function syncSeek(){
+ if(!bgMusic||!seekBar)return;
+ const dur=bgMusic.duration||0;
+ const cur=bgMusic.currentTime||0;
+ const pct=dur>0?(cur/dur)*100:0;
+ seekBar.value=pct;
+ seekBar.style.setProperty('--p',pct.toFixed(2)+'%');
+ if(curTimeEl)curTimeEl.textContent=fmtTime(cur);
+ if(durTimeEl&&dur>0)durTimeEl.textContent=fmtTime(dur);
+}
+function syncMusicUI(){
+ if(!musicPlayer||!musicBtn||!bgMusic)return;
+ const playing=!bgMusic.paused;
+ musicPlayer.classList.toggle('playing',playing);
+ musicBtn.textContent=playing?'⏸':'▶';
+ musicBtn.setAttribute('aria-label',playing?'Jeda musik':'Putar musik');
+}
+function startBgMusic(){
+ if(!bgMusic)return;
+ bgMusic.play().then(syncMusicUI).catch(syncMusicUI);
+}
+if(musicBtn&&bgMusic){
+ musicBtn.addEventListener('click',()=>{
+  if(bgMusic.paused){
+   bgMusic.play().then(syncMusicUI).catch(syncMusicUI);
+  }else{
+   bgMusic.pause();
+   syncMusicUI();
+  }
+ });
+ bgMusic.addEventListener('play',syncMusicUI);
+ bgMusic.addEventListener('pause',syncMusicUI);
+ bgMusic.addEventListener('loadedmetadata',syncSeek);
+ bgMusic.addEventListener('durationchange',syncSeek);
+ bgMusic.addEventListener('canplay',syncSeek);
+ bgMusic.addEventListener('timeupdate',syncSeek);
+ if(seekBar){
+  seekBar.addEventListener('input',()=>{
+   const dur=bgMusic.duration||0;
+   const pct=Number(seekBar.value)||0;
+   seekBar.style.setProperty('--p',pct+'%');
+   if(dur>0)bgMusic.currentTime=(pct/100)*dur;
+  });
+ }
+ syncMusicUI();
+ syncSeek();
 }
 
 document.body.style.overflow='hidden';
