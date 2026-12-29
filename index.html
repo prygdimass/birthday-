@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -194,6 +193,7 @@ a{color:inherit}
   background:rgba(42,18,32,.78);color:var(--pink);
   display:grid;place-items:center;font-size:18px;cursor:pointer;
   box-shadow:0 8px 20px rgba(0,0,0,.32);
+  -webkit-backdrop-filter:blur(6px);
   backdrop-filter:blur(6px);
   opacity:0;visibility:hidden;transform:translateY(12px);
   transition:opacity .3s ease,transform .3s ease,visibility .3s ease;
@@ -240,6 +240,7 @@ a{color:inherit}
   border:1px solid var(--line);
   background:linear-gradient(145deg,rgba(255,240,245,.09),rgba(255,240,245,.03));
   box-shadow:0 20px 45px rgba(0,0,0,.35);
+  -webkit-backdrop-filter:blur(8px);
   backdrop-filter:blur(8px);
 }
 .lock-icon{
@@ -932,7 +933,7 @@ makasih banyak udaa hadir di hidup mass dan selalu jadi tempat pulang paling nya
  <footer>MADE WITH LOVE · JUST FOR LIA ❤️</footer>
 </main>
 
-<audio id="bgMusic" src="lagu.mp3" loop preload="auto"></audio>
+<audio id="bgMusic" src="lagu.mp3" loop preload="auto" playsinline></audio>
 <button id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
 <div id="lightbox"><button aria-label="Tutup">×</button><img alt=""></div>
 
