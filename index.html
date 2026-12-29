@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -375,6 +376,37 @@ h1,h2{font-weight:normal}
 .moment-body h3{font-size:17px;font-weight:normal;margin:0 0 6px;color:#f7d7e1}
 .moment-body p{font:12px/1.8 Arial,sans-serif;color:var(--muted);margin:0}
 .letter-card{position:relative;padding:25px 21px;background:linear-gradient(145deg,#f9e9e5,#f0d3dc);color:#4c2638;border-radius:17px;box-shadow:0 18px 45px rgba(0,0,0,.22);cursor:pointer}
+
+.moment{position:relative}
+.moment:not(:last-child):before{
+  content:"";position:absolute;left:14px;top:30px;bottom:-13px;width:1.5px;
+  background:linear-gradient(180deg,rgba(242,169,189,.55),rgba(242,169,189,.18));
+  pointer-events:none;
+}
+.letter-head{
+  position:relative;display:flex;align-items:flex-end;justify-content:space-between;
+  gap:12px;margin:0 0 14px;
+}
+.letter-head .letter-label{margin:0}
+.letter-stamp{
+  flex:0 0 54px;width:54px;height:60px;
+  padding:5px 4px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:#fff6f2;color:#8b4565;border:2px dotted rgba(152,98,122,.55);
+  border-radius:3px;transform:rotate(6deg);pointer-events:none;
+  box-shadow:0 3px 10px rgba(108,41,72,.14);
+}
+.letter-stamp span{font:bold 9px/1 Arial,sans-serif;letter-spacing:.8px}
+.letter-stamp i{font:normal 18px/1 Georgia,serif;color:#c95c84}
+.pass-wrap{position:relative;margin-bottom:14px}
+.pass-wrap .lock-input{margin-bottom:0;padding-right:44px}
+.pass-eye{
+  position:absolute;right:10px;top:50%;transform:translateY(-50%);
+  width:30px;height:30px;border:0;border-radius:50%;background:transparent;
+  color:#d9b9c5;font-size:15px;cursor:pointer;display:grid;place-items:center;
+  opacity:.82;transition:opacity .2s ease;
+}
+.pass-eye:active{opacity:1;transform:translateY(-50%) scale(.92)}
+
 .letter-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(119,61,83,.2);border-radius:11px;pointer-events:none}
 .letter-label{font:9px Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#98627a;margin:0 0 16px}
 .letter-text{font:14px/2 Georgia,serif;white-space:pre-line;margin:0;position:relative;min-height:112px}
@@ -395,7 +427,7 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
 @media(max-width:390px){main{width:min(100% - 24px,650px)}section{padding-top:55px}.polaroid img{height:118px}.card{padding:14px}.counter-grid{gap:7px}.counter-box{padding:11px 4px;border-radius:13px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}
-  .fade-up,.polaroid,.moment,.sign{opacity:1;transform:none}
+  .fade-up,.polaroid,.moment,.sign,.her-card{opacity:1;transform:none}
   #ambient,.smoke,.tap-spark,.shooting-star{display:none}
   main.wish-blur{filter:none!important}
   .gift-box,.gift-stage.open .flower-3d,.hero h1 em,.heart-divider,.open-btn:after,.player-wrap.playing,.player-wrap.playing .reel,.player-wrap.playing .cassette-note,.player-wrap.playing .cassette-tape-line:after,.player-wrap.playing .eq-bars i,.player-wrap.playing .play-btn{animation:none!important}
@@ -415,9 +447,9 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
 .photo-main img,.polaroid img{cursor:zoom-in}
 #lightbox{position:fixed;inset:0;z-index:30;display:grid;place-items:center;padding:18px;background:rgba(10,4,9,.94);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .3s ease,visibility .3s ease}
 #lightbox.show{opacity:1;visibility:visible;pointer-events:auto}
-#lightbox img{max-width:100%;max-height:85vh;border-radius:10px;transform:scale(.9);opacity:0;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s ease}
+#lightbox img{max-width:100%;max-height:76vh;margin-bottom:46px;border-radius:10px;transform:scale(.9);opacity:0;transition:transform .35s cubic-bezier(.22,1,.36,1),opacity .3s ease}
 #lightbox.show img{transform:scale(1);opacity:1}
-#lightbox button{position:absolute;top:14px;right:18px;background:none;border:0;color:#fff;font-size:34px}
+#lbClose{position:absolute;top:14px;right:18px;z-index:32;background:none;border:0;color:#fff;font-size:34px;cursor:pointer}
 .cake{text-align:center;padding:40px 0}
 .candle{width:14px;height:70px;margin:48px auto 0;position:relative;border-radius:4px;background:repeating-linear-gradient(45deg,#f8dce4 0 8px,#e8a6bb 8px 16px)}
 .wick{position:absolute;left:50%;top:-7px;width:2px;height:8px;transform:translateX(-50%);background:#3b262f;border-radius:2px}
@@ -689,6 +721,112 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
 .pass-card.accepted .pass-status{opacity:1}
 
 
+
+.her-gallery{margin:54px auto 12px;text-align:center}
+.her-grid{
+  position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px 10px;
+  margin-top:20px;padding:28px 14px 30px;align-items:start;border-radius:22px;
+  background-color:#3a192b;
+  background-image:
+    radial-gradient(rgba(248,220,228,.16) 1.1px,transparent 1.1px),
+    linear-gradient(155deg,rgba(255,220,232,.14),rgba(32,12,24,.35));
+  background-size:16px 16px,100% 100%;
+  border:3px solid rgba(246,214,225,.42);
+  box-shadow:0 20px 42px rgba(0,0,0,.42),inset 0 2px 14px rgba(0,0,0,.32);
+}
+.her-grid:before{
+  content:"";position:absolute;inset:8px;border-radius:15px;
+  border:1.5px dashed rgba(248,220,228,.45);pointer-events:none;
+}
+.her-card{
+  position:relative;background:#fff4f0;padding:5px 5px 15px;border-radius:6px;
+  box-shadow:0 10px 20px rgba(0,0,0,.3);
+  opacity:0;transform:translateY(18px) rotate(var(--hr,0deg));
+  transition:opacity .6s ease,transform .45s cubic-bezier(.22,1,.36,1),box-shadow .3s ease;
+}
+.her-card:before{
+  content:"";position:absolute;top:-8px;left:50%;width:34px;height:12px;
+  transform:translateX(-50%) rotate(var(--tr,-5deg));
+  border-radius:2px;pointer-events:none;
+  background:repeating-linear-gradient(-45deg,rgba(242,169,189,.68) 0 4px,rgba(255,240,245,.62) 4px 8px);
+  box-shadow:0 1px 4px rgba(0,0,0,.18);
+}
+.her-card:nth-child(3n+2):before{
+  background:repeating-linear-gradient(45deg,rgba(255,226,204,.74) 0 4px,rgba(255,248,242,.64) 4px 8px);
+  --tr:6deg;
+}
+.her-card:nth-child(3n):before{
+  background:repeating-linear-gradient(-35deg,rgba(224,186,214,.68) 0 4px,rgba(255,242,248,.6) 4px 8px);
+  --tr:-7deg;
+}
+.her-card:after{
+  content:var(--st,"♡");position:absolute;right:5px;bottom:2px;
+  font:11px/1 Georgia,serif;color:#b85b7c;pointer-events:none;
+  transform:rotate(var(--sr,8deg));text-shadow:0 1px 2px rgba(255,255,255,.7);
+}
+.her-card:nth-child(9n+1){--hr:-3.4deg;--st:"✿";--sr:-10deg}
+.her-card:nth-child(9n+2){--hr:2.6deg;margin-top:11px;--st:"♥";--sr:10deg}
+.her-card:nth-child(9n+3){--hr:-2.1deg;margin-top:4px;--st:"✦";--sr:-6deg}
+.her-card:nth-child(9n+4){--hr:2.8deg;--st:"🎀";--sr:6deg}
+.her-card:nth-child(9n+5){--hr:-2.5deg;margin-top:9px;--st:"💗";--sr:-8deg}
+.her-card:nth-child(9n+6){--hr:2.1deg;margin-top:3px;--st:"♡";--sr:12deg}
+.her-card:nth-child(9n+7){--hr:-3deg;--st:"✨";--sr:-8deg}
+.her-card:nth-child(9n+8){--hr:2.4deg;margin-top:10px;--st:"🌷";--sr:8deg}
+.her-card:nth-child(9n){--hr:-2deg;margin-top:4px;--st:"♥";--sr:-10deg}
+.her-card.visible{opacity:1;transform:translateY(0) rotate(var(--hr,0deg))}
+.her-card:active{transform:scale(.95) rotate(0deg);box-shadow:0 6px 14px rgba(0,0,0,.35);z-index:2}
+.her-card img{
+  width:100%;aspect-ratio:3/4;height:auto;display:block;
+  object-fit:cover;border-radius:3px;background:#e7cbd3;cursor:zoom-in;
+}
+
+.her-board-tag{
+  position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-1.6deg);
+  z-index:3;padding:5px 15px;border-radius:4px;white-space:nowrap;
+  background:#fff4ec;color:#6c2948;border:1px solid rgba(108,41,72,.22);
+  font:italic 12px/1 Georgia,serif;letter-spacing:.3px;
+  box-shadow:0 4px 10px rgba(0,0,0,.28);pointer-events:none;
+}
+.her-note{
+  margin:14px auto 0;font:11px Arial,sans-serif;letter-spacing:1.2px;
+  color:#c99cae;text-align:center;
+}
+.lb-bar{
+  position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:32;
+  display:flex;align-items:center;gap:14px;
+  padding:6px 10px;border-radius:999px;
+  background:rgba(42,18,32,.82);border:1px solid rgba(255,226,235,.26);
+  box-shadow:0 8px 22px rgba(0,0,0,.38);
+}
+.lb-nav{
+  position:static;width:38px;height:38px;border-radius:50%;
+  border:1px solid rgba(255,226,235,.32);
+  background:rgba(168,77,115,.28);color:#fff;font:22px/1 Arial,sans-serif;
+  display:grid;place-items:center;cursor:pointer;
+  transition:background .2s ease,transform .18s ease;
+}
+.lb-nav:active{transform:scale(.92)}
+.lb-count{
+  min-width:52px;text-align:center;
+  font:12px/1 Arial,sans-serif;letter-spacing:1.2px;color:var(--soft);
+  pointer-events:none;font-variant-numeric:tabular-nums;
+}
+
+.her-doodle{
+  position:absolute;pointer-events:none;font-size:15px;opacity:.72;
+  color:var(--pink);text-shadow:0 2px 8px rgba(242,169,189,.35);
+}
+.her-doodle.d1{top:-10px;left:14px;transform:rotate(-16deg)}
+.her-doodle.d2{top:-9px;right:18px;transform:rotate(14deg)}
+.her-doodle.d3{bottom:-9px;left:22px;transform:rotate(10deg);font-size:13px}
+.her-doodle.d4{bottom:-10px;right:18px;transform:rotate(-12deg)}
+@media(max-width:390px){
+  .her-grid{gap:14px 7px;padding:22px 10px 24px}
+  .her-card{padding:4px 4px 13px}
+  .her-card:before{width:27px;height:10px;top:-6px}
+  .her-card:after{font-size:10px;right:4px;bottom:1px}
+}
+
 .stack-meta{font:11px Arial,sans-serif;letter-spacing:1.4px;color:#c99cae;margin:0}
 
 #giftMsg{
@@ -728,7 +866,7 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
   <div class="lock-icon">♡</div>
   <h2 class="lock-title">Special for <em>Lia</em></h2>
   <p class="lock-sub">Masukin tanggal jadian kita dulu yaa<br>(format: DDMMYY)</p>
-  <input class="lock-input" id="passInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" aria-label="Kode tanggal jadian">
+  <div class="pass-wrap"><input class="lock-input" id="passInput" type="password" inputmode="numeric" maxlength="6" placeholder="••••••" autocomplete="off" aria-label="Kode tanggal jadian"><button class="pass-eye" id="passEye" type="button" aria-label="Tampilkan kode">👁</button></div>
   <button class="open-btn" type="submit">buka kado ♥</button>
   <p class="lock-error" id="lockError" role="alert"></p>
  </form>
@@ -832,7 +970,10 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
  <section id="letter">
   <div class="section-head fade-up"><p class="eyebrow">from my heart</p><h2>A letter for you</h2><p>Ada beberapa hal yang pengen mass bilang langsung lewat tulisan ini.</p></div>
   <div class="letter-card fade-up" id="letterCard">
-   <p class="letter-label">dear lia,</p>
+   <div class="letter-head">
+    <p class="letter-label">dear lia,</p>
+    <div class="letter-stamp" aria-hidden="true"><span>25 NOV</span><i>♥</i><span>FOR LIA</span></div>
+   </div>
    <p class="letter-text" id="letterText">semoga di umur kamu yang sekarang, hal-hal baik dan bahagia makin sering dateng ke hidup kamu yaa. mass selalu pengen ada di samping kamu, nemenin tiap prosesnya — yaa walaupun kadang suka sibuk juga, hehehehe.
 
 makasih banyak udaa hadir di hidup mass dan selalu jadi tempat pulang paling nyaman buat mass. semoga cerita kita nggak berhenti di satu tahun ini aja, tapi terus lanjut sampai banyak tahun-tahun berikutnya. bareng terus yaa ❤️</p>
@@ -913,6 +1054,41 @@ makasih banyak udaa hadir di hidup mass dan selalu jadi tempat pulang paling nya
   </div>
   <p class="stack-meta" id="stackMeta">ketuk fotonya buat lihat foto kita lainnya ♥ · 1 / 10</p>
  </section>
+ <section class="her-gallery fade-up" id="herGallery">
+  <div class="section-head"><p class="eyebrow">just her</p><h2>The prettiest view</h2><p>beberapaa foto kamuu favorit mass yang selalu bikin mauu siyumm😘😘😘</p></div>
+  <div class="card her-grid">
+   <span class="her-board-tag" aria-hidden="true">favorite gallery ♡</span>
+   <span class="her-doodle d1" aria-hidden="true">♡</span>
+   <span class="her-doodle d2" aria-hidden="true">✦</span>
+   <span class="her-doodle d3" aria-hidden="true">✿</span>
+   <span class="her-doodle d4" aria-hidden="true">♥</span>
+   <div class="her-card"><img src="foto16.jpg" alt="Foto Lia 1" loading="eager" decoding="async"></div>
+   <div class="her-card"><img src="foto17.jpg" alt="Foto Lia 2" loading="eager" decoding="async"></div>
+   <div class="her-card"><img src="foto18.jpg" alt="Foto Lia 3" loading="eager" decoding="async"></div>
+   <div class="her-card"><img src="foto19.jpg" alt="Foto Lia 4" loading="eager" decoding="async"></div>
+   <div class="her-card"><img src="foto20.jpg" alt="Foto Lia 5" loading="eager" decoding="async"></div>
+   <div class="her-card"><img src="foto21.jpg" alt="Foto Lia 6" loading="eager" decoding="async"></div>
+   <div class="her-card"><img src="foto22.jpg" alt="Foto Lia 7" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto23.jpg" alt="Foto Lia 8" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto24.jpg" alt="Foto Lia 9" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto25.jpg" alt="Foto Lia 10" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto26.jpg" alt="Foto Lia 11" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto27.jpg" alt="Foto Lia 12" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto28.jpg" alt="Foto Lia 13" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto29.jpg" alt="Foto Lia 14" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto30.jpg" alt="Foto Lia 15" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto31.jpg" alt="Foto Lia 16" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto32.jpg" alt="Foto Lia 17" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto33.jpg" alt="Foto Lia 18" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto34.jpg" alt="Foto Lia 19" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto35.jpg" alt="Foto Lia 20" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto36.jpg" alt="Foto Lia 21" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto37.jpg" alt="Foto Lia 22" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto38.jpg" alt="Foto Lia 23" loading="lazy" decoding="async"></div>
+   <div class="her-card"><img src="foto39.jpg" alt="Foto Lia 24" loading="lazy" decoding="async"></div>
+  </div>
+  <p class="her-note">24 foto kesukaan mass — ketuk buat perbesar ♡</p>
+ </section>
  <section class="finale fade-up" id="finale">
   <p class="eyebrow">before you close this</p>
   <div class="tribute-box" id="tributeBox">
@@ -935,7 +1111,7 @@ makasih banyak udaa hadir di hidup mass dan selalu jadi tempat pulang paling nya
 
 <audio id="bgMusic" src="lagu.mp3" loop preload="auto" playsinline></audio>
 <button id="toTop" type="button" aria-label="Kembali ke atas">↑</button>
-<div id="lightbox"><button aria-label="Tutup">×</button><img alt=""></div>
+<div id="lightbox"><button id="lbClose" aria-label="Tutup">×</button><img alt=""><div class="lb-bar" id="lbBar"><button class="lb-nav" id="lbPrev" type="button" aria-label="Foto sebelumnya">‹</button><span class="lb-count" id="lbCount"></span><button class="lb-nav" id="lbNext" type="button" aria-label="Foto berikutnya">›</button></div></div>
 
 <script>
 // ISI TANGGAL JADIAN, format TAHUN-BULAN-TANGGAL. Contoh: "2025-12-29"
@@ -949,6 +1125,16 @@ const lock=document.getElementById('lock');
 const lockForm=document.getElementById('lockForm');
 const passInput=document.getElementById('passInput');
 const lockError=document.getElementById('lockError');
+const passEye=document.getElementById('passEye');
+if(passEye&&passInput){
+ passEye.addEventListener('click',()=>{
+  const show=passInput.type==='password';
+  passInput.type=show?'text':'password';
+  passEye.textContent=show?'🙈':'👁';
+  passEye.setAttribute('aria-label',show?'Sembunyikan kode':'Tampilkan kode');
+  passInput.focus();
+ });
+}
 lockForm.addEventListener('submit',e=>{
  e.preventDefault();
  const val=passInput.value.trim();
@@ -1048,10 +1234,40 @@ document.addEventListener('pointerdown',e=>{
 });
 
 const lightbox=document.getElementById('lightbox');
-document.querySelectorAll('.photo-main img,.polaroid img').forEach(img=>img.addEventListener('click',()=>{
- lightbox.querySelector('img').src=img.src;lightbox.classList.add('show');
-}));
-lightbox.addEventListener('click',()=>lightbox.classList.remove('show'));
+const lbImg=lightbox.querySelector('img');
+const lbPrev=document.getElementById('lbPrev');
+const lbNext=document.getElementById('lbNext');
+const lbClose=document.getElementById('lbClose');
+const lbCount=document.getElementById('lbCount');
+let lbGroup=[],lbIdx=0;
+function showLbAt(idx){
+ if(!lbGroup.length)return;
+ lbIdx=(idx+lbGroup.length)%lbGroup.length;
+ lbImg.src=lbGroup[lbIdx].src;
+ if(lbCount)lbCount.textContent=`${lbIdx+1} / ${lbGroup.length}`;
+ const lbBar=document.getElementById('lbBar');
+ if(lbBar)lbBar.style.display=lbGroup.length>1?'flex':'none';
+ lightbox.classList.add('show');
+}
+function bindLbGroup(selector){
+ const imgs=Array.from(document.querySelectorAll(selector));
+ imgs.forEach((img,i)=>img.addEventListener('click',()=>{
+  lbGroup=imgs;
+  showLbAt(i);
+ }));
+}
+bindLbGroup('.photo-main img,.polaroid img');
+bindLbGroup('.her-card img');
+if(lbPrev)lbPrev.addEventListener('click',e=>{e.stopPropagation();showLbAt(lbIdx-1);});
+if(lbNext)lbNext.addEventListener('click',e=>{e.stopPropagation();showLbAt(lbIdx+1);});
+if(lbClose)lbClose.addEventListener('click',()=>lightbox.classList.remove('show'));
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)lightbox.classList.remove('show');});
+document.addEventListener('keydown',e=>{
+ if(!lightbox.classList.contains('show'))return;
+ if(e.key==='Escape')lightbox.classList.remove('show');
+ if(e.key==='ArrowLeft')showLbAt(lbIdx-1);
+ if(e.key==='ArrowRight')showLbAt(lbIdx+1);
+});
 
 function fx(cls,style,text,life){
  const el=document.createElement('span');el.className=cls;el.textContent=text||'';
@@ -1129,6 +1345,7 @@ function observeStagger(selector,step){
 }
 observeStagger('.polaroid',140);
 observeStagger('.moment',180);
+observeStagger('.her-card',65);
 
 // Efek mesin ketik di surat
 const letterTextEl=document.getElementById('letterText');
