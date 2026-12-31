@@ -335,7 +335,37 @@ section{padding:68px 0 38px;scroll-margin-top:20px}
 h1,h2{font-weight:normal}
 .hero h1{font-size:clamp(43px,12vw,68px);line-height:1.02;margin:0 0 18px;letter-spacing:-1.5px}
 .hero h1 em{color:var(--pink);font-weight:normal;animation:soft-glow 3.6s ease-in-out infinite}
-.hero-copy{max-width:390px;color:var(--muted);font:13px/1.9 Arial,sans-serif;margin:0 auto}
+.hero-quote{
+  position:relative;width:min(100%,450px);margin:10px auto 0;
+  padding:26px 24px 24px;border-radius:14px;
+  background:linear-gradient(155deg,#fcf2ea 0%,#f2dfd4 100%);
+  border:2px solid #5e2742;
+  box-shadow:0 18px 36px rgba(0,0,0,.38),0 5px 0 rgba(94,39,66,.5);
+  transform:rotate(-1deg);
+  transition:transform .35s ease;
+}
+.hero-quote:before{
+  content:"";position:absolute;inset:7px;border-radius:9px;
+  border:1px solid rgba(94,39,66,.22);pointer-events:none;
+}
+.hero-quote:after{
+  content:"“";position:absolute;top:-16px;left:18px;
+  padding:0 8px;background:#5e2742;color:#fcf2ea;
+  border-radius:999px;font:bold 22px/26px Georgia,serif;
+  box-shadow:0 4px 10px rgba(0,0,0,.28);
+}
+.hero-date{
+  display:inline-flex;align-items:center;gap:9px;
+  font:bold 9.5px/1.4 Arial,sans-serif;letter-spacing:2.4px;text-transform:uppercase;
+  color:#8f3d61;margin:0 0 13px;
+}
+.hero-date:before,.hero-date:after{
+  content:"";width:18px;height:1px;background:rgba(143,61,97,.45);
+}
+.hero-copy{
+  max-width:400px;color:#462032;font:italic 13.5px/1.98 Georgia,serif;
+  margin:0 auto;position:relative;
+}
 .heart-divider{color:var(--pink);font-size:19px;letter-spacing:9px;margin:28px 0;animation:soft-glow 3.6s ease-in-out 1.2s infinite}
 @keyframes soft-glow{
   0%,100%{text-shadow:0 0 6px rgba(242,169,189,.18)}
@@ -888,7 +918,10 @@ footer{text-align:center;color:#9d7485;font:9px Arial,sans-serif;letter-spacing:
  <section class="hero" id="home">
   <p class="eyebrow fade-up">today is all about you</p>
   <h1 class="fade-up">Happy Birthday,<br><em>cantikkkk.</em></h1>
-  <p class="hero-copy fade-up">Selamat ulang tahun yaa sayanggg. Semoga hari ini jadi salah satu hari yang paling manis buat kamu. ❤️</p>
+  <div class="hero-quote fade-up">
+   <p class="hero-date">Minggu, 13 Januari 2008</p>
+   <p class="hero-copy">Pada hari itu, semesta dengan tenang menitipkan seseorang yang kelak mengubah arti pulang bagiku. Tanpa banyak gaduh, waktu mempertemukan kita di jalannya sendiri—hingga senyum yang dahulu lahir begitu sederhana, kini menjadi alasan mengapa hari-hari terasa lebih layak dirayakan. Selamat ulang tahun, Lia. Terima kasih telah tumbuh dengan begitu anggun hingga sejauh ini, dan terima kasih telah mengizinkan aku menjadi bagian dari perjalananmu.</p>
+  </div>
   <div class="heart-divider fade-up">♡ ♥ ♡</div>
   <p class="scroll-note fade-up">A LITTLE STORY ABOUT US · SCROLL PELAN-PELAN</p>
   <div class="song-section fade-up">
@@ -1055,7 +1088,7 @@ makasih banyak udaa hadir di hidup mass dan selalu jadi tempat pulang paling nya
   <p class="stack-meta" id="stackMeta">ketuk fotonya buat lihat foto kita lainnya ♥ · 1 / 10</p>
  </section>
  <section class="her-gallery fade-up" id="herGallery">
-  <div class="section-head"><p class="eyebrow">just her</p><h2>The prettiest view</h2><p>beberapaa foto kamuu favorit mass yang selalu bikin mauu siyumm😘😘😘</p></div>
+  <div class="section-head"><p class="eyebrow">just her</p><h2>The prettiest view</h2><p>beberapa foto Lia favorit mass yang selalu bikin senyum. ❤️</p></div>
   <div class="card her-grid">
    <span class="her-board-tag" aria-hidden="true">favorite gallery ♡</span>
    <span class="her-doodle d1" aria-hidden="true">♡</span>
